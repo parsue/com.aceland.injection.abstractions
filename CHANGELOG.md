@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 ---
 # Release - published
 
+## [1.0.1] - 2026-11-22
+### Added
+- `IncludeSelf` option on `[Parent]`/`[Child]` component attributes (default `false`); the `ComponentInjection.Resolve` indirection now carries the flag through to the runtime resolver.
+
 ## [1.0.0] - 2026-09-07
 - First stable release, aligned with AceLand Injection 1.0.0 (Open Core & Paid Editor Tools).
 

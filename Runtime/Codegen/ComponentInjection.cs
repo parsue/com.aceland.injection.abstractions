@@ -10,19 +10,20 @@ namespace AceLand.Injection
     public static class ComponentInjection
     {
         public delegate object ResolveDelegate(object owner, ComponentSource source, Type memberType,
-                                               bool optional, bool includeInactive, string memberName);
+                                               bool optional, bool includeInactive, bool includeSelf,
+                                               string memberName);
 
         public static ResolveDelegate Resolver;
 
         public static object Resolve(object owner, ComponentSource source, Type memberType,
-                                     bool optional, bool includeInactive, string memberName)
+                                     bool optional, bool includeInactive, bool includeSelf, string memberName)
         {
             var r = Resolver;
             if (r == null)
                 throw new InjectionException(
                     "Component injection requires the 'com.aceland.injection' runtime package " +
                     "(only the Abstractions package is installed).");
-            return r(owner, source, memberType, optional, includeInactive, memberName);
+            return r(owner, source, memberType, optional, includeInactive, includeSelf, memberName);
         }
     }
 }

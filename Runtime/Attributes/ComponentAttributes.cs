@@ -9,6 +9,14 @@ namespace AceLand.Injection
     {
         public bool Optional { get; set; }
         public bool IncludeInactive { get; set; } = true;
+
+        /// <summary>
+        /// For [Parent]/[Child]: include the component's own GameObject in the search.
+        /// Defaults to false so the lookup only considers ancestors / descendants.
+        /// Ignored by [Self], [FromScene] and [AddComponent].
+        /// </summary>
+        public bool IncludeSelf { get; set; }
+
         public abstract ComponentSource Source { get; }
     }
 
@@ -16,11 +24,11 @@ namespace AceLand.Injection
     public sealed class SelfAttribute : ComponentInjectAttribute
     { public override ComponentSource Source => ComponentSource.Self; }
 
-    /// <summary>GetComponentInParent (includes self).</summary>
+    /// <summary>GetComponentInParent (ancestors only; set IncludeSelf = true to also search this GameObject).</summary>
     public sealed class ParentAttribute : ComponentInjectAttribute
     { public override ComponentSource Source => ComponentSource.Parent; }
 
-    /// <summary>GetComponentInChildren (includes self).</summary>
+    /// <summary>GetComponentInChildren (descendants only; set IncludeSelf = true to also search this GameObject).</summary>
     public sealed class ChildAttribute : ComponentInjectAttribute
     { public override ComponentSource Source => ComponentSource.Child; }
 
