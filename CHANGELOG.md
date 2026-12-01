@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 ---
 # Release - published
 
+## [1.0.2] - 2026-12-01
+### Added
+- New `[Service]` marker attribute. Apply it to a DI-created class (typically one with a private constructor) to tell ReSharper/Rider the type is instantiated by the container, suppressing the "Class is never instantiated" / "Class cannot be instantiated" inspections. It is a pure analysis marker and does not change code generation.
+### Changed
+- `[Service]` and `[Injectable]` are now decorated with JetBrains `[MeansImplicitUse(InstantiatedNoFixedConstructorSignature, WithMembers)]`, so either attribute marks the type and its members as implicitly used by the container.
+- The implementation type parameters of `Register<TImpl>` / `Register<TContract, TImpl>` / `AddEntryPoint<T>` / `RegisterIfMissing<...>` in `ContainerBuilderExtensions` are annotated with `[MeansImplicitUse]` as a best-effort safety net for source (non-compiled) usage.
+
 ## [1.0.1] - 2026-11-22
 ### Added
 - `IncludeSelf` option on `[Parent]`/`[Child]` component attributes (default `false`); the `ComponentInjection.Resolve` indirection now carries the flag through to the runtime resolver.
