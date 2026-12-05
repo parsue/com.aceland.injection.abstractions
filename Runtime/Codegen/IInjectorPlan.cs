@@ -13,12 +13,20 @@ namespace AceLand.Injection
         public readonly string MemberName;
         public readonly ComponentSource ComponentSource;
 
+        /// <summary>For component sources: include inactive objects in the search (mirrors the attribute setting).</summary>
+        public readonly bool IncludeInactive;
+
+        /// <summary>For [Parent]/[Child]: include the member's own GameObject in the search.</summary>
+        public readonly bool IncludeSelf;
+
         public InjectDependency(Type contractType, DependencyKind kind, string memberName,
                                 bool optional = false, object id = null,
-                                ComponentSource componentSource = ComponentSource.Self)
+                                ComponentSource componentSource = ComponentSource.Self,
+                                bool includeInactive = true, bool includeSelf = false)
         {
             ContractType = contractType; Kind = kind; MemberName = memberName;
             Optional = optional; Id = id; ComponentSource = componentSource;
+            IncludeInactive = includeInactive; IncludeSelf = includeSelf;
         }
     }
 
